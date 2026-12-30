@@ -1,0 +1,12 @@
+<resources>
+    <color name="page">#FF0F151B</color>
+    <color name="card">#FF1B242D</color>
+    <color name="text">#FFEDF2F7</color>
+    <color name="text_secondary">#FFAAB7C4</color>
+    <color name="accent">#FF7CC4F5</color>
+    <color name="on_accent">#FF06243D</color>
+    <color name="button_secondary">#FF2B3844</color>
+    <color name="state_done">#FF6FD58B</color>
+    <color name="state_missing">#FFFF8A80</color>
+    <color name="state_unverified">#FFFFC266</color>
+</resources>

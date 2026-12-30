@@ -1,0 +1,24 @@
+Omni Auto Bridge
+Modified version of "Telegram Auto Bridge" 1.2, which is itself a
+modified version of "Telegram AA Bridge" v0.9
+(https://github.com/mmiller7/telegram_bridge), used under the Apache License 2.0.
+The changes made to the original files are listed in CHANGES.md.
+
+The original NOTICE follows.
+
+----------------------------------------------------------------------
+
+Telegram AA Bridge
+Copyright 2026 The Telegram AA Bridge Authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software developed by:
+- The Android Open Source Project (AndroidX), Apache License 2.0
+- The Gradle project (Gradle wrapper), Apache License 2.0
+- Google Material Design icons (chat-bubble path), Apache License 2.0
+
+See ATTRIBUTIONS.md for references and third-party license details.
+
+"Telegram" and "Android Auto" are trademarks of their respective owners. This project is
+unofficial and is not affiliated with or endorsed by Telegram or Google.

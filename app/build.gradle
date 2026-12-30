@@ -1,0 +1,81 @@
+plugins {
+    id 'com.android.application'
+    id 'jacoco'
+}
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+android {
+    namespace 'dev.omniautobridge'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'dev.omniautobridge.app'
+        minSdk 28
+        targetSdk 36
+        versionCode 1
+        versionName '0.1'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    signingConfigs {
+        release {
+            // Public builders can omit keystore.properties and produce an unsigned
+            // release APK. The maintainer's local keystore.properties is never committed.
+            if (keystorePropertiesFile.exists()) {
+                storeFile rootProject.file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            enableUnitTestCoverage true
+        }
+        release {
+            minifyEnabled false
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    testOptions {
+        unitTests.includeAndroidResources = true
+        unitTests.all {
+            // Test classes are independent: share them among half of the processors.
+            maxParallelForks = Math.max(1, Runtime.runtime.availableProcessors().intdiv(2))
+            jacoco {
+                // Robolectric loads classes without a code location; JaCoCo skips those by default.
+                includeNoLocationClasses = true
+                excludes = ['jdk.internal.*']
+            }
+        }
+    }
+
+    lint {
+        // Unit tests run on the computer's Java and cannot notice a call missing from old phones.
+        abortOnError true
+        // Declaring it would open this app for every "play…" request made on the phone.
+        disable 'MissingIntentFilterForMediaSearch'
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.16.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'androidx.test:core:1.7.0'
+    testImplementation 'org.robolectric:robolectric:4.18.1'
+}
