@@ -11,10 +11,14 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.TreeSet;
+import java.util.regex.MatchResult;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /** Every translation must declare exactly the same string and plural names as English. */
 public class TranslationsTest {
@@ -27,7 +31,7 @@ public class TranslationsTest {
         assertFalse("English strings not found", english.isEmpty());
 
         List<File> locales = localeStringFiles();
-        assertTrue("no translations found", locales.size() >= 1);
+        assertTrue("no translations found", locales.size() >= 10);
 
         for (File file : locales) {
             assertEquals("key mismatch in " + file.getParentFile().getName(),
@@ -43,6 +47,27 @@ public class TranslationsTest {
             assertTrue(code + " missing from locales_config.xml",
                     config.contains("android:name=\"" + code + "\""));
         }
+    }
+
+    /** Without its placeholder, a hint would no longer say which buttons can be spoken. */
+    @Test
+    public void everyTranslationKeepsThePlaceholdersOfTheEnglishText() throws Exception {
+        Map<String, List<String>> english = placeholders(new File(RES, "values/strings.xml"));
+        for (File file : localeStringFiles()) {
+            placeholders(file).forEach((name, found) -> assertEquals(
+                    name + " in " + file.getParentFile().getName(), english.get(name), found));
+        }
+    }
+
+    private static Map<String, List<String>> placeholders(File file) throws Exception {
+        Map<String, List<String>> byName = new TreeMap<>();
+        Matcher string = Pattern.compile("<string name=\"([^\"]+)\"[^>]*>(.*?)</string>")
+                .matcher(read(file));
+        while (string.find()) {
+            byName.put(string.group(1), Pattern.compile("%\\d+\\$[a-z]").matcher(string.group(2))
+                    .results().map(MatchResult::group).sorted().collect(Collectors.toList()));
+        }
+        return byName;
     }
 
     private static List<File> localeStringFiles() {

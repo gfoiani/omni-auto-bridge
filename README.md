@@ -50,6 +50,10 @@ Needs Android 9 or newer. Install the APK, open the app and follow the rows on t
 notifications, notification access, Android Auto's own notification access, battery, and *Unknown
 sources* in Android Auto's developer settings. Then tap **Choose apps**.
 
+The app follows the system language: English, Italian, Spanish, French, German, Portuguese, Russian,
+Ukrainian, Turkish, Arabic (right-to-left) and Simplified Chinese. On Android 13 and newer you can
+also pick it in the system settings.
+
 If you also use Telegram Auto Bridge, turn Telegram on in only one of the two.
 
 First time, **while parked**, tap **Send a test message** and check that it shows in the car.

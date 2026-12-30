@@ -12,5 +12,5 @@ Every source file moved from `dev.matthew.aamessagebridge` to `dev.omniautobridg
 - **Audio.** `MediaBridgeService` and `MediaMirror` show and control other apps' audio.
 - Messages name the app they come from, and messages written by the user are not read back.
 - `MirrorEngine` was split: `MirrorReader`, `NotificationActions` and `Bitmaps` are new files.
-- Texts no longer mention Telegram. English and Italian only, for now.
+- Texts no longer mention Telegram, in all 11 languages.
 - Lint errors stop the build. New icon colour and `applicationId`.
