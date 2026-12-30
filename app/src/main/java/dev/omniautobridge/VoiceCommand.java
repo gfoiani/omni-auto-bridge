@@ -57,10 +57,10 @@ record VoiceCommand(String label, PendingIntent intent) {
                 || normalize(action.title).isEmpty()) {
             return false;
         }
-        // Sending the intent skips the unlock Android would ask for: never offer these buttons.
-        // Buttons that open a screen are useless while driving. Older versions tell neither.
+        // Buttons that open a screen are useless while driving. Versions before Android 12 tell
+        // neither these nor the locked ones apart, so they offer no button.
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-                && !action.isAuthenticationRequired() && !action.actionIntent.isActivity();
+                && !NotificationActions.needsUnlock(action) && !action.actionIntent.isActivity();
     }
 
     /** Lower case, without accents, punctuation or emoji, with single spaces. */

@@ -42,7 +42,7 @@ enum NotificationKind {
         return contains(MESSAGE_CATEGORIES, notification.category)
                 || NotificationCompat.MessagingStyle
                 .extractMessagingStyleFromNotification(notification) != null
-                || NotificationActions.findReply(notification) != null;
+                || NotificationActions.asksForReply(notification);
     }
 
     private static boolean isStatus(Notification notification) {

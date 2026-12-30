@@ -40,7 +40,7 @@ final class MirrorReader {
             title = lastIncomingSender(messages, appName);
         }
         return new Mirror(title, style != null && style.isGroupConversation(), messages, source,
-                chatIdentity(notification, title));
+                chatIdentity(notification, style, title));
     }
 
     /** An alert becomes one message from its app, followed by the buttons that can be spoken. */
@@ -58,10 +58,35 @@ final class MirrorReader {
                 List.of(new Mirror.Message(content, when(sbn), appName)), null, content);
     }
 
-    /** Titles may end with a count, as in "Family (2 messages)", which changes within a chat. */
-    private static String chatIdentity(Notification notification, String title) {
-        String shortcut = notification.getShortcutId();
-        return shortcut != null ? shortcut : title.replaceFirst("\\s*\\([^()]*\\d[^()]*\\)$", "");
+    /**
+     * The most reliable sign of which chat this is. When in doubt two chats must look different:
+     * refusing a reply is better than sending it to someone else.
+     */
+    private static String chatIdentity(Notification notification,
+                                       NotificationCompat.MessagingStyle style, String title) {
+        if (notification.getShortcutId() != null) {
+            return "shortcut:" + notification.getShortcutId();
+        }
+        if (style != null && style.getConversationTitle() == null) {
+            String person = lastIncomingPerson(style);
+            if (person != null) {
+                return "person:" + person;
+            }
+        }
+        // A count such as "Family (2 messages)" changes within a chat; "Alex (2)" is a name.
+        return "title:" + title.replaceFirst("\\s*\\(\\d+\\s?\\p{L}[^()]*\\)$", "");
+    }
+
+    /** What identifies the sender beyond the name, or null when the app does not say. */
+    private static String lastIncomingPerson(NotificationCompat.MessagingStyle style) {
+        List<NotificationCompat.MessagingStyle.Message> messages = style.getMessages();
+        for (int i = messages.size() - 1; i >= 0; i--) {
+            Person person = messages.get(i).getPerson();
+            if (!isUser(person, style.getUser())) {
+                return person.getKey() != null ? person.getKey() : person.getUri();
+            }
+        }
+        return null;
     }
 
     private static List<Mirror.Message> readStyle(Context context, StatusBarNotification sbn,

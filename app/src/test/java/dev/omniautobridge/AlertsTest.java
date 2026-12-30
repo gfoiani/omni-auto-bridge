@@ -326,6 +326,52 @@ public class AlertsTest {
     }
 
     @Test
+    public void chatsWhoseNamesDifferOnlyByANumberAreNotConfused() throws Exception {
+        AppRules.set(app, DOOR, AppMode.MESSAGES);
+        post(answerable("Alex (1)", null, 1));
+        Notification first = copyWith("Ciao");
+        post(answerable("Alex (2)", null, 1));
+
+        answer(first, "Arrivo");
+
+        assertEquals(0, timesPressed("chat.REPLY"));
+    }
+
+    @Test
+    public void contactsWithTheSameNameAreToldApartByTheirKey() throws Exception {
+        AppRules.set(app, DOOR, AppMode.MESSAGES);
+        post(answerable(new Person.Builder().setName("Marco").setKey("a").build(), null, 1));
+        Notification first = copyWith("Ciao");
+        post(answerable(new Person.Builder().setName("Marco").setKey("b").build(), null, 1));
+
+        answer(first, "Arrivo");
+
+        assertEquals(0, timesPressed("chat.REPLY"));
+    }
+
+    @Test
+    public void aReplyThatNeedsAnUnlockedPhoneIsShownButNeverSent() throws Exception {
+        AppRules.set(app, DOOR, AppMode.MESSAGES);
+        NotificationCompat.Action locked = new NotificationCompat.Action.Builder(0, "Rispondi",
+                TestSupport.broadcast(app, "chat.REPLY")).setAuthenticationRequired(true)
+                .addRemoteInput(new androidx.core.app.RemoteInput.Builder("t").build()).build();
+        NotificationCompat.Action read = new NotificationCompat.Action.Builder(0, "Letto",
+                TestSupport.broadcast(app, "chat.READ")).setAuthenticationRequired(true)
+                .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_MARK_AS_READ).build();
+        StatusBarNotification chat = TestSupport.postedBy(DOOR,
+                new NotificationCompat.Builder(app, "c").setSmallIcon(R.drawable.ic_stat_message)
+                        .setContentTitle("Banca").setContentText("Confermi?")
+                        .addAction(locked).addAction(read).build(), 1);
+        post(chat); // still a message, although it has no other sign of being one
+
+        answer(copyWith("Confermi?"), "sì");
+        new MarkReadReceiver().onReceive(app,
+                new Intent().putExtra(BridgeNotifier.EXTRA_KEY, chat.getKey()));
+
+        assertEquals(0, timesPressed("chat.REPLY") + timesPressed("chat.READ"));
+    }
+
+    @Test
     public void moreMessagesInTheSameChatDoNotBlockTheReply() throws Exception {
         AppRules.set(app, DOOR, AppMode.MESSAGES);
         post(answerable("Anna", "Famiglia", 1));
@@ -367,10 +413,14 @@ public class AlertsTest {
     }
 
     private StatusBarNotification answerable(String sender, String group, int id) {
+        return answerable(new Person.Builder().setName(sender).build(), group, id);
+    }
+
+    private StatusBarNotification answerable(Person sender, String group, int id) {
         NotificationCompat.MessagingStyle style = new NotificationCompat.MessagingStyle(
                 new Person.Builder().setName("Io").build())
                 .setConversationTitle(group).setGroupConversation(group != null)
-                .addMessage("Ciao", 1L, new Person.Builder().setName(sender).build());
+                .addMessage("Ciao", 1L, sender);
         return TestSupport.postedBy(DOOR, new NotificationCompat.Builder(app, "c")
                 .setSmallIcon(R.drawable.ic_stat_message).setStyle(style)
                 .addAction(new NotificationCompat.Action.Builder(0, "Rispondi",
