@@ -90,9 +90,10 @@ final class BridgeNotifier {
                 .putExtra(EXTRA_TITLE, mirror.title());
     }
 
-    /** True for the test message and failure alerts, which have no original notification. */
+    /** True for the test message, failure alerts and requests for a text, which have no original notification. */
     static boolean isOwnKey(String key) {
-        return key.startsWith(TEST_KEY_PREFIX) || ReplyNotices.isAlert(key);
+        return key.startsWith(TEST_KEY_PREFIX) || ReplyNotices.isAlert(key)
+                || WriteTo.isPrompt(key);
     }
 
     /** Android drops notifications that are not allowed without reporting an error. */

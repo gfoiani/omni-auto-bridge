@@ -15,7 +15,7 @@
     <string name="state_unverified">Kendiniz kontrol edin</string>
     <string name="state_confirmed">Sizin tarafınızdan onaylandı</string>
     <string name="check_notifications">Bildirimleri göster</string>
-    <string name="check_notifications_detail">Mesajları araca göndermek için gerekli. Uyarıların ayrıca sesi olmalı.</string>
+    <string name="check_notifications_detail">Araca mesaj göndermek için gerekli. Uyarıların sesi ve açılır pencereleri (afişler) de açık olmalı.</string>
     <string name="check_notifications_action">Bildirimlere izin ver</string>
     <string name="check_listener">Bildirimleri oku</string>
     <string name="check_listener_detail">Açılan listede Omni Auto Bridge’i aç. Bu, sesi araçtan kontrol etmeyi de sağlar.</string>
@@ -71,6 +71,13 @@
     <string name="already_in_car">Bu uygulamanın mesajları zaten Android Auto’ya geliyor: burada açarsan iki kez görünebilirler.</string>
     <string name="media_nothing">Sesi telefonunda başlat: kontroller burada görünecek.</string>
     <string name="media_no_access">Telefonunda Omni Auto Bridge’i aç ve bildirimleri okumasına izin ver.</string>
+    <string name="write_folder">Mesaj yaz</string>
+    <string name="audio_folder">Ses</string>
+    <string name="write_to">Alıcı: %1$s</string>
+    <string name="write_prompt">Söylemek istediklerinle bu mesajı yanıtla. Alıcı: %1$s.</string>
+    <string name="write_open">\"Alıcı: %1$s\" bildirimini aç ve sesle yanıtla.</string>
+    <string name="write_empty">Henüz sohbet yok. Sana yazanlar burada görünür.</string>
+    <string name="write_gone">Bu sohbet şu anda kullanılamıyor. Sana yazdıklarında geri gelir.</string>
     <plurals name="summary_missing">
         <item quantity="one">Verilecek %d izin</item>
         <item quantity="other">Verilecek %d izin</item>

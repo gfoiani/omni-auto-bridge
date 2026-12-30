@@ -15,7 +15,7 @@
     <string name="state_unverified">Verifica tu mesmo</string>
     <string name="state_confirmed">Confirmado por ti</string>
     <string name="check_notifications">Mostrar notificações</string>
-    <string name="check_notifications_detail">Necessário para enviar mensagens ao carro. Os alertas também devem ter som.</string>
+    <string name="check_notifications_detail">Necessário para enviar mensagens ao carro. Os alertas também devem ter o som e os pop-ups (faixas) ativados.</string>
     <string name="check_notifications_action">Permitir notificações</string>
     <string name="check_listener">Ler as notificações</string>
     <string name="check_listener_detail">Ativa o Omni Auto Bridge na lista que abre. Também permite controlar o áudio a partir do carro.</string>
@@ -71,6 +71,13 @@
     <string name="already_in_car">As mensagens desta app já chegam ao Android Auto: se as ativares aqui, podem aparecer duas vezes.</string>
     <string name="media_nothing">Inicia o áudio no telefone: os controlos aparecerão aqui.</string>
     <string name="media_no_access">Abre o Omni Auto Bridge no telefone e permite que leia as notificações.</string>
+    <string name="write_folder">Escrever uma mensagem</string>
+    <string name="audio_folder">Áudio</string>
+    <string name="write_to">Mensagem para %1$s</string>
+    <string name="write_prompt">Responda a esta mensagem com o que quer dizer a %1$s.</string>
+    <string name="write_open">Abra a notificação \"Mensagem para %1$s\" e responda por voz.</string>
+    <string name="write_empty">Ainda não há conversas. Quem lhe escreve aparece aqui.</string>
+    <string name="write_gone">Esta conversa não está disponível agora. Volta quando lhe escreverem.</string>
     <plurals name="summary_missing">
         <item quantity="one">%d permissão a conceder</item>
         <item quantity="other">%d permissões a conceder</item>

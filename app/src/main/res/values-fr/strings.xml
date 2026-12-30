@@ -15,7 +15,7 @@
     <string name="state_unverified">À vérifier vous-même</string>
     <string name="state_confirmed">Confirmé par vous</string>
     <string name="check_notifications">Afficher les notifications</string>
-    <string name="check_notifications_detail">Nécessaire pour envoyer les messages à la voiture. Les alertes doivent aussi avoir un son.</string>
+    <string name="check_notifications_detail">Nécessaire pour envoyer les messages à la voiture. Le son et l\'affichage à l\'écran (bannières) des alertes doivent aussi être activés.</string>
     <string name="check_notifications_action">Autoriser les notifications</string>
     <string name="check_listener">Lire les notifications</string>
     <string name="check_listener_detail">Activez Omni Auto Bridge dans la liste qui s’ouvre. Cela permet aussi de commander l’audio depuis la voiture.</string>
@@ -71,6 +71,13 @@
     <string name="already_in_car">Ses messages arrivent déjà dans Android Auto : les activer ici peut les afficher en double.</string>
     <string name="media_nothing">Lancez l’audio sur le téléphone : les commandes apparaîtront ici.</string>
     <string name="media_no_access">Ouvrez Omni Auto Bridge sur le téléphone et autorisez la lecture des notifications.</string>
+    <string name="write_folder">Écrire un message</string>
+    <string name="audio_folder">Audio</string>
+    <string name="write_to">Message pour %1$s</string>
+    <string name="write_prompt">Répondez à ce message avec ce que vous voulez dire à %1$s.</string>
+    <string name="write_open">Ouvrez la notification \"Message pour %1$s\" et répondez à la voix.</string>
+    <string name="write_empty">Aucune discussion. Les personnes qui vous écrivent apparaissent ici.</string>
+    <string name="write_gone">Cette discussion n\'est pas disponible. Elle reviendra quand on vous écrira.</string>
     <plurals name="summary_missing">
         <item quantity="one">%d autorisation à accorder</item>
         <item quantity="other">%d autorisations à accorder</item>

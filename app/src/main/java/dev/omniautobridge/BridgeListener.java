@@ -152,13 +152,19 @@ public class BridgeListener extends NotificationListenerService {
     }
 
     private void refreshActive() {
-        if (!CarState.isConnected(this)) {
+        boolean connected = CarState.isConnected(this);
+        if (!connected) {
             BridgeNotifier.cancelAll(this);
-            return;
         }
         try {
             StatusBarNotification[] active = getActiveNotifications();
             if (active == null) {
+                return;
+            }
+            if (!connected) {
+                for (StatusBarNotification sbn : active) {
+                    handleSafely(sbn); // only to learn which chats can be written to
+                }
                 return;
             }
             // Drop only copies whose notification disappeared while the service was dead, or whose
@@ -190,6 +196,9 @@ public class BridgeListener extends NotificationListenerService {
 
     private void handle(StatusBarNotification sbn) {
         NotificationKind kind = carKind(sbn);
+        if (AppRules.isOn(this, sbn.getPackageName())) {
+            rememberChat(sbn, kind);
+        }
         if (kind == NotificationKind.IGNORED) {
             withdraw(sbn.getKey());
             return;
@@ -202,6 +211,15 @@ public class BridgeListener extends NotificationListenerService {
         if (!CarState.isConnected(this)) {
             // Disconnected meanwhile: the cleanup may have run before this copy existed.
             BridgeNotifier.cancelAll(this);
+        }
+    }
+
+    /** The list of chats to write to is an extra: a problem there must not stop messages. */
+    private void rememberChat(StatusBarNotification sbn, NotificationKind kind) {
+        try {
+            ChatBook.remember(this, sbn, kind);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Could not update the chats to write to", e);
         }
     }
 

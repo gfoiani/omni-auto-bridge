@@ -15,7 +15,7 @@
     <string name="state_unverified">Перевірте самі</string>
     <string name="state_confirmed">Підтверджено вами</string>
     <string name="check_notifications">Показувати сповіщення</string>
-    <string name="check_notifications_detail">Потрібно, щоб надсилати повідомлення в автомобіль. Сповіщення також мають мати звук.</string>
+    <string name="check_notifications_detail">Потрібно для надсилання повідомлень в автомобіль. Для сповіщень також мають бути ввімкнені звук і спливаючі вікна (банери).</string>
     <string name="check_notifications_action">Дозволити сповіщення</string>
     <string name="check_listener">Читати сповіщення</string>
     <string name="check_listener_detail">Увімкніть Omni Auto Bridge у списку, що відкриється. Це також дає змогу керувати звуком з автомобіля.</string>
@@ -71,6 +71,13 @@
     <string name="already_in_car">Повідомлення цього застосунку вже надходять в Android Auto: якщо ввімкнути їх тут, вони можуть дублюватися.</string>
     <string name="media_nothing">Увімкніть звук на телефоні: елементи керування з’являться тут.</string>
     <string name="media_no_access">Відкрийте Omni Auto Bridge на телефоні та дозвольте читати сповіщення.</string>
+    <string name="write_folder">Написати повідомлення</string>
+    <string name="audio_folder">Аудіо</string>
+    <string name="write_to">Повідомлення для %1$s</string>
+    <string name="write_prompt">Дайте відповідь на це повідомлення тим, що хочете сказати. Одержувач: %1$s.</string>
+    <string name="write_open">Відкрийте сповіщення \"Повідомлення для %1$s\" і дайте відповідь голосом.</string>
+    <string name="write_empty">Чатів ще немає. Тут з\'являться ті, хто вам напише.</string>
+    <string name="write_gone">Цей чат зараз недоступний. Він повернеться, коли вам напишуть.</string>
     <plurals name="summary_missing">
         <item quantity="one">%d дозвіл не надано</item>
         <item quantity="few">%d дозволи не надано</item>

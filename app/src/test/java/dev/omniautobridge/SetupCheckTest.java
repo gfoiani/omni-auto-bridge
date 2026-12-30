@@ -63,6 +63,15 @@ public class SetupCheckTest {
         assertEquals(4, SetupCheck.count(SetupCheck.readAll(app), SetupCheck.State.DONE));
     }
 
+    /** Then messages reach the car's notification list, but no banner appears to answer from. */
+    @Test
+    public void popUpsTurnedOffAreReportedAsMissing() {
+        app.getSystemService(NotificationManager.class).getNotificationChannel(
+                BridgeNotifier.CHANNEL_MESSAGES).setImportance(NotificationManager.IMPORTANCE_DEFAULT);
+
+        assertEquals(SetupCheck.State.MISSING, state(SetupCheck.Item.NOTIFICATIONS));
+    }
+
     @Test
     public void unknownSourcesIsNeverClaimedUntilTheUserConfirmsIt() {
         assertEquals(SetupCheck.State.UNVERIFIED, state(SetupCheck.Item.UNKNOWN_SOURCES));

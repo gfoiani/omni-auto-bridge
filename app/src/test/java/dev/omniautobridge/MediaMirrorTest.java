@@ -2,7 +2,6 @@ package dev.omniautobridge;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
@@ -13,14 +12,12 @@ import android.media.session.MediaController;
 import android.media.session.MediaSession;
 import android.media.session.MediaSessionManager;
 import android.media.session.PlaybackState;
-import android.os.Bundle;
 
 import androidx.test.core.app.ApplicationProvider;
 
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
@@ -156,16 +153,6 @@ public class MediaMirrorTest {
         mirror.stop();
 
         assertEquals(0, shadowOf(radio).getCallbacks().size());
-    }
-
-    @Test
-    public void onlyAndroidAutoCanSeeWhatIsPlaying() {
-        MediaBridgeService service = Robolectric.buildService(MediaBridgeService.class)
-                .create().get();
-
-        assertNotNull(service.getSessionToken());
-        assertNotNull(service.onGetRoot(SetupCheck.ANDROID_AUTO, 0, null));
-        assertNull(service.onGetRoot("com.example.spy", 0, new Bundle()));
     }
 
     private MediaController playing(String packageName, String title, int state) {

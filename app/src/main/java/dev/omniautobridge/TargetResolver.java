@@ -21,7 +21,8 @@ final class TargetResolver {
     static void resolve(Context context, String key,
                         Supplier<BroadcastReceiver.PendingResult> goAsync,
                         Consumer<BridgeStore.Target> action) {
-        BridgeStore.Target known = BridgeStore.get(key);
+        BridgeStore.Target known = WriteTo.isPrompt(key)
+                ? WriteTo.target(context, key) : BridgeStore.get(key);
         if (known != null || BridgeNotifier.isOwnKey(key)
                 || !BridgeListener.canReadNotifications(context)) {
             action.accept(known);

@@ -4,6 +4,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Log;
 
+import java.util.Set;
+
 /** Remembers which apps the user chose. An app that was never chosen is off. */
 final class AppRules {
     private static final String TAG = "AppRules";
@@ -40,6 +42,10 @@ final class AppRules {
             editor.putString(packageName, mode.name());
         }
         editor.apply();
+    }
+
+    static Set<String> chosen(Context context) {
+        return Set.copyOf(prefs(context).getAll().keySet());
     }
 
     static int countOn(Context context) {

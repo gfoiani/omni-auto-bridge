@@ -16,6 +16,8 @@ import java.util.stream.Stream;
 /** Reads what a notification says, in the form the car can present. */
 final class MirrorReader {
     private static final int MAX_MESSAGES = 6;
+    private static final String BY_SHORTCUT = "shortcut:";
+    private static final String BY_PERSON = "person:";
 
     private MirrorReader() {
     }
@@ -66,7 +68,7 @@ final class MirrorReader {
                                        NotificationCompat.MessagingStyle style, String title,
                                        List<Mirror.Message> messages) {
         if (notification.getShortcutId() != null) {
-            return "shortcut:" + notification.getShortcutId();
+            return BY_SHORTCUT + notification.getShortcutId();
         }
         if (style != null && TextUtils.isEmpty(style.getConversationTitle())) {
             if (style.isGroupConversation()) {
@@ -75,12 +77,17 @@ final class MirrorReader {
             }
             String person = lastIncomingPerson(style);
             if (person != null) {
-                return "person:" + person;
+                return BY_PERSON + person;
             }
         }
         // Titles are compared whole. If an app adds a message count, an answer given while a new
         // message arrives is refused and the driver is told.
         return (style != null && style.isGroupConversation() ? "group:" : "title:") + title;
+    }
+
+    /** Whether the app itself says which chat this is, so that no other chat looks the same. */
+    static boolean isCertain(String identity) {
+        return identity.startsWith(BY_SHORTCUT) || identity.startsWith(BY_PERSON);
     }
 
     /** What identifies the sender beyond the name, or null when the app does not say. */

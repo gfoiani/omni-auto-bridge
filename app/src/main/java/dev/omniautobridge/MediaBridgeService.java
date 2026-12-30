@@ -10,12 +10,21 @@ import android.os.Bundle;
 import android.service.media.MediaBrowserService;
 
 import java.util.List;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
-/** The audio app Android Auto sees. It plays nothing itself: see {@link MediaMirror}. */
+/**
+ * The screen Android Auto gives this app: other apps' audio, see {@link MediaMirror}, and the chats
+ * to write to, see {@link WriteTo}. It plays nothing itself.
+ */
 public class MediaBridgeService extends MediaBrowserService implements MediaMirror.Output {
     private static final String ROOT = "root";
+    private static final String WRITE = "write";
+    private static final String AUDIO = "audio";
+    private static final String NOTHING = "nothing";
+    private static final Set<String> ASSISTANTS = Set.of(
+            "com.google.android.googlequicksearchbox", "com.google.android.apps.bard");
 
     private MediaSession session;
     private MediaMirror mirror;
@@ -28,35 +37,103 @@ public class MediaBridgeService extends MediaBrowserService implements MediaMirr
         setSessionToken(session.getSessionToken());
         mirror = new MediaMirror(this, this);
         mirror.start();
+        ChatBook.setListener(() -> notifyChildrenChanged(WRITE));
         session.setActive(true);
     }
 
     @Override
     public void onDestroy() {
+        ChatBook.setListener(null);
         mirror.stop();
         session.release();
         super.onDestroy();
     }
 
-    /** What the phone is playing is private: only Android Auto may ask. */
+    /** What the phone is playing and who writes to it is private: only Google's car apps may ask. */
     @Override
     public BrowserRoot onGetRoot(String clientPackageName, int clientUid, Bundle rootHints) {
-        return SetupCheck.ANDROID_AUTO.equals(clientPackageName)
-                ? new BrowserRoot(ROOT, null) : null;
+        String[] callers = getPackageManager().getPackagesForUid(clientUid);
+        if (callers == null || !List.of(callers).contains(clientPackageName)) {
+            return null;
+        }
+        if (SetupCheck.ANDROID_AUTO.equals(clientPackageName)) {
+            return new BrowserRoot(ROOT, null);
+        }
+        // An assistant must connect to pass on "play Telegram Anna on Omni". It gets no list of chats.
+        return ASSISTANTS.contains(clientPackageName) ? new BrowserRoot(NOTHING, null) : null;
     }
 
     @Override
     public void onLoadChildren(String parentId, Result<List<MediaBrowser.MediaItem>> result) {
-        result.sendResult(ROOT.equals(parentId)
-                ? mirror.sources().stream().map(MediaBridgeService::item).collect(Collectors.toList()) : List.of());
+        result.sendResult(childrenFor(getCurrentBrowserInfo().getPackageName(), parentId));
     }
 
-    private static MediaBrowser.MediaItem item(MediaMirror.Source source) {
+    /** A caller may ask for folders it was never shown, so its identity counts here too. */
+    List<MediaBrowser.MediaItem> childrenFor(String caller, String parentId) {
+        return SetupCheck.ANDROID_AUTO.equals(caller) ? children(parentId) : List.of();
+    }
+
+    /** Android Auto shows the folders at the top as tabs and may hide anything else there. */
+    List<MediaBrowser.MediaItem> children(String parentId) {
+        return switch (parentId) {
+            case ROOT -> List.of(folder(WRITE, R.string.write_folder),
+                    folder(AUDIO, R.string.audio_folder));
+            case AUDIO -> mirror.sources().stream()
+                    .map(source -> playable(source.packageName(), source.appName(), source.title()))
+                    .collect(Collectors.toList());
+            case WRITE -> chats();
+            default -> List.of();
+        };
+    }
+
+    private List<MediaBrowser.MediaItem> chats() {
+        List<MediaBrowser.MediaItem> chats = ChatBook.all(this).stream()
+                .map(chat -> playable(WriteTo.key(chat), chat.name(), null))
+                .collect(Collectors.toList());
+        return chats.isEmpty()
+                ? List.of(playable(NOTHING, getString(R.string.write_empty), null)) : chats;
+    }
+
+    private MediaBrowser.MediaItem folder(String id, int title) {
         return new MediaBrowser.MediaItem(new MediaDescription.Builder()
-                .setMediaId(source.packageName())
-                .setTitle(source.appName())
-                .setSubtitle(source.title())
-                .build(), MediaBrowser.MediaItem.FLAG_PLAYABLE);
+                .setMediaId(id).setTitle(getString(title)).build(),
+                MediaBrowser.MediaItem.FLAG_BROWSABLE);
+    }
+
+    private static MediaBrowser.MediaItem playable(String id, String title, String subtitle) {
+        return new MediaBrowser.MediaItem(new MediaDescription.Builder()
+                .setMediaId(id).setTitle(title).setSubtitle(subtitle).build(),
+                MediaBrowser.MediaItem.FLAG_PLAYABLE);
+    }
+
+    /** The driver tapped something in the lists. */
+    void choose(String mediaId) {
+        if (NOTHING.equals(mediaId)) {
+            mirror.explain(getString(R.string.write_empty));
+        } else if (WriteTo.isPrompt(mediaId)) {
+            String name = WriteTo.ask(this, mediaId);
+            mirror.explain(name == null ? getString(R.string.write_gone)
+                    : getString(R.string.write_open, name));
+        } else {
+            mirror.play(mediaId);
+        }
+    }
+
+    /**
+     * The only words an assistant passes on to an app like this one are those of "play … on Omni".
+     * A chat's name asks what to write; nothing is sent until the driver answers.
+     */
+    boolean writeToSomeoneNamedIn(String request) {
+        ChatBook.Chat chat = ChatBook.find(this, request);
+        if (chat != null) {
+            choose(WriteTo.key(chat));
+            return true;
+        }
+        if (ChatBook.namesAnApp(this, request)) {
+            mirror.explain(getString(R.string.write_gone));
+            return true;
+        }
+        return false;
     }
 
     @Override
@@ -71,7 +148,7 @@ public class MediaBridgeService extends MediaBrowserService implements MediaMirr
 
     @Override
     public void sourcesChanged() {
-        notifyChildrenChanged(ROOT);
+        notifyChildrenChanged(AUDIO);
     }
 
     /** Passes the car's buttons on to the app that is playing. */
@@ -93,13 +170,15 @@ public class MediaBridgeService extends MediaBrowserService implements MediaMirr
 
         @Override
         public void onPlayFromMediaId(String mediaId, Bundle extras) {
-            mirror.play(mediaId);
+            choose(mediaId);
         }
 
         /** The other apps' catalogues are out of reach: resume what is there. */
         @Override
         public void onPlayFromSearch(String query, Bundle extras) {
-            onPlay();
+            if (!writeToSomeoneNamedIn(query)) {
+                onPlay();
+            }
         }
 
         @Override

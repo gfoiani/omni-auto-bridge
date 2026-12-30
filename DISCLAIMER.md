@@ -22,7 +22,8 @@ or head-unit behavior, or any other damages arising from its use.
 The app requires Android's **notification access** permission. That permission allows it to
 read the content of every notification and to control other apps' audio. The app uses this access
 only to copy notifications from the apps you choose to Android Auto, to relay your replies, button
-presses, mark-as-read and dismiss actions back to those apps, and to show and control the audio of
+presses, mark-as-read and dismiss actions back to those apps, to list the chats you can write to
+(in memory only), and to show and control the audio of
 apps without Android Auto support.
 
 The app has **no INTERNET permission** and does not transmit notification content anywhere.

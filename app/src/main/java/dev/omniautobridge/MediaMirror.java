@@ -39,7 +39,8 @@ final class MediaMirror {
     private static final long ALWAYS_AVAILABLE = PlaybackState.ACTION_PLAY
             | PlaybackState.ACTION_PAUSE
             | PlaybackState.ACTION_PLAY_PAUSE
-            | PlaybackState.ACTION_PLAY_FROM_MEDIA_ID;
+            | PlaybackState.ACTION_PLAY_FROM_MEDIA_ID
+            | PlaybackState.ACTION_PLAY_FROM_SEARCH;
     private static final long COPIED_ACTIONS = PlaybackState.ACTION_SKIP_TO_NEXT
             | PlaybackState.ACTION_SKIP_TO_PREVIOUS
             | PlaybackState.ACTION_SEEK_TO
@@ -76,7 +77,7 @@ final class MediaMirror {
             follow(manager.getActiveSessions(listener));
         } catch (SecurityException e) {
             Log.w(TAG, "Notification access is off: other apps' audio cannot be read", e);
-            output.stateChanged(problem(R.string.media_no_access));
+            output.stateChanged(problem(context.getString(R.string.media_no_access)));
         }
     }
 
@@ -113,6 +114,13 @@ final class MediaMirror {
         current = chosen;
         publish();
         chosen.controller.getTransportControls().play();
+    }
+
+    /** Shows a text in the place of the audio, unless there is audio. */
+    void explain(String text) {
+        if (current == null) {
+            output.stateChanged(problem(text));
+        }
     }
 
     private void follow(List<MediaController> controllers) {
@@ -161,14 +169,15 @@ final class MediaMirror {
 
     private void publishState() {
         output.stateChanged(current == null
-                ? problem(R.string.media_nothing) : copy(current.controller.getPlaybackState()));
+                ? problem(context.getString(R.string.media_nothing))
+                : copy(current.controller.getPlaybackState()));
     }
 
-    private PlaybackState problem(int message) {
+    private static PlaybackState problem(String message) {
         return new PlaybackState.Builder()
                 .setState(PlaybackState.STATE_ERROR, 0, 0)
                 .setActions(ALWAYS_AVAILABLE)
-                .setErrorMessage(context.getString(message))
+                .setErrorMessage(message)
                 .build();
     }
 

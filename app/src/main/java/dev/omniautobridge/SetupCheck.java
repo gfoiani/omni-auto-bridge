@@ -40,12 +40,12 @@ record SetupCheck(Item item, State state) {
         return new SetupCheck(item, granted ? State.DONE : State.MISSING);
     }
 
-    /** Android Auto ignores silent notifications, so a muted channel counts as missing. */
+    /** Without sound the car shows nothing, without pop-ups it shows no banner to answer from. */
     private static boolean canAlert(Context context) {
         NotificationChannel channel = context.getSystemService(NotificationManager.class)
                 .getNotificationChannel(BridgeNotifier.CHANNEL_MESSAGES);
         return NotificationManagerCompat.from(context).areNotificationsEnabled()
                 && channel != null
-                && channel.getImportance() >= NotificationManager.IMPORTANCE_DEFAULT;
+                && channel.getImportance() >= NotificationManager.IMPORTANCE_HIGH;
     }
 }

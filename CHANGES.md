@@ -10,6 +10,7 @@ Every source file moved from `dev.matthew.aamessagebridge` to `dev.omniautobridg
 - **Answers are bound to what was read out** (`Answer`, `Mirror.identity()`), because any app may
   reuse a notification for another chat or alert.
 - **Audio.** `MediaBridgeService` and `MediaMirror` show and control other apps' audio.
+- **Writing first.** `ChatBook` remembers the chats that wrote, `WriteTo` asks for the text.
 - Messages name the app they come from, and messages written by the user are not read back.
 - `MirrorEngine` was split: `MirrorReader`, `NotificationActions` and `Bitmaps` are new files.
 - Texts no longer mention Telegram, in all 11 languages.

@@ -15,7 +15,7 @@
     <string name="state_unverified">تحقّق بنفسك</string>
     <string name="state_confirmed">مؤكَّد من قِبلك</string>
     <string name="check_notifications">إظهار الإشعارات</string>
-    <string name="check_notifications_detail">مطلوب لإرسال الرسائل إلى السيارة. يجب أن يكون للتنبيهات صوت أيضًا.</string>
+    <string name="check_notifications_detail">مطلوب لإرسال الرسائل إلى السيارة. يجب أيضًا تفعيل الصوت والنوافذ المنبثقة للتنبيهات.</string>
     <string name="check_notifications_action">السماح بالإشعارات</string>
     <string name="check_listener">قراءة الإشعارات</string>
     <string name="check_listener_detail">فعِّل Omni Auto Bridge في القائمة التي تفتح. يتيح ذلك أيضًا التحكم في الصوت من السيارة.</string>
@@ -71,6 +71,13 @@
     <string name="already_in_car">تصل رسائله إلى Android Auto بالفعل: قد يؤدي تفعيلها هنا إلى ظهورها مرتين.</string>
     <string name="media_nothing">شغّل الصوت على هاتفك: ستظهر أزرار التحكم هنا.</string>
     <string name="media_no_access">افتح Omni Auto Bridge على هاتفك واسمح له بقراءة الإشعارات.</string>
+    <string name="write_folder">كتابة رسالة</string>
+    <string name="audio_folder">الصوت</string>
+    <string name="write_to">رسالة إلى %1$s</string>
+    <string name="write_prompt">رُدّ على هذه الرسالة بما تريد قوله إلى %1$s.</string>
+    <string name="write_open">افتح الإشعار \"رسالة إلى %1$s\" ورُدّ بصوتك.</string>
+    <string name="write_empty">لا توجد محادثات بعد. سيظهر هنا من يراسلك.</string>
+    <string name="write_gone">هذه المحادثة غير متاحة الآن. ستعود عندما تصلك رسالة منها.</string>
     <plurals name="summary_missing">
         <item quantity="zero">لا توجد أذونات لمنحها</item>
         <item quantity="one">إذن واحد لمنحه</item>

@@ -5,10 +5,8 @@ import android.app.PendingIntent;
 import android.app.RemoteInput;
 import android.os.Build;
 
-import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.stream.Collectors;
 
 /** A notification button the driver can press by saying its label. */
@@ -33,17 +31,17 @@ record VoiceCommand(String label, PendingIntent intent) {
      * must fit one button only: a button may open a gate, so a guess is worse than asking again.
      */
     static VoiceCommand match(List<VoiceCommand> commands, CharSequence spoken) {
-        String answer = normalize(spoken);
+        String answer = Speech.normalize(spoken);
         if (answer.isEmpty()) {
             return null;
         }
         List<VoiceCommand> exact = commands.stream()
-                .filter(command -> normalize(command.label).equals(answer)).collect(Collectors.toList());
+                .filter(command -> Speech.normalize(command.label).equals(answer)).collect(Collectors.toList());
         if (!exact.isEmpty()) {
             return exact.size() == 1 ? exact.get(0) : null;
         }
         List<VoiceCommand> beginning = commands.stream()
-                .filter(command -> normalize(command.label).startsWith(answer + " ")).collect(Collectors.toList());
+                .filter(command -> Speech.normalize(command.label).startsWith(answer + " ")).collect(Collectors.toList());
         return beginning.size() == 1 ? beginning.get(0) : null;
     }
 
@@ -54,23 +52,12 @@ record VoiceCommand(String label, PendingIntent intent) {
     private static boolean canBeSpoken(Notification.Action action) {
         RemoteInput[] inputs = action.getRemoteInputs();
         if (action.actionIntent == null || (inputs != null && inputs.length > 0)
-                || normalize(action.title).isEmpty()) {
+                || Speech.normalize(action.title).isEmpty()) {
             return false;
         }
         // Buttons that open a screen are useless while driving. Versions before Android 12 tell
         // neither these nor the locked ones apart, so they offer no button.
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
                 && !NotificationActions.needsUnlock(action) && !action.actionIntent.isActivity();
-    }
-
-    /** Lower case, without accents, punctuation or emoji, with single spaces. */
-    private static String normalize(CharSequence text) {
-        if (text == null) {
-            return "";
-        }
-        return Normalizer.normalize(text.toString().toLowerCase(Locale.ROOT), Normalizer.Form.NFD)
-                .replaceAll("\\p{M}+", "")
-                .replaceAll("[^\\p{L}\\p{N}]+", " ")
-                .trim();
     }
 }

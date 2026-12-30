@@ -15,6 +15,7 @@ buttons you press by voice, and the controls of audio apps that never made it to
 | | In the car |
 |---|---|
 | **Messages** | Read out, with a voice reply sent by the original app |
+| **New messages** to people who wrote to you | Pick a chat and dictate: see [below](#write-first) |
 | **Alerts** (calendar, intercom, home, …) | Read out, with the buttons you can say: "You can answer: Open, Ignore" |
 | **Audio** from apps without car support | Title, cover, play, pause, skip and seek under "Omni Auto Bridge" |
 
@@ -22,6 +23,23 @@ Every app is **off until you choose it**, in one of two modes: *Messages only* o
 alerts*. Audio needs no choice: apps that already support Android Auto are left alone.
 
 The app has **no Internet permission**, and copies disappear when the car disconnects.
+
+## Write first
+
+Google's assistant does not pass "send a Telegram message to Anna" to apps like this one. There are
+two other ways:
+
+- **On the car screen:** open Omni Auto Bridge among the audio apps, then *Write a message*, and tap
+  the chat.
+- **By voice (not verified in a car yet):** "Hey Google, play *Telegram Anna* on Omni Auto Bridge".
+  "Play" is the only request the assistant hands over.
+
+Either way the car shows "Message for Anna (Telegram)": open it and dictate. Nothing is sent before.
+
+The original app sends the message, through the reply action of a notification it has shown. So a
+chat is listed only **after it has written to you** since the app was started, and the list is never
+saved. Two chats that look the same, groups without a name and apps that do not identify their chats
+are left out.
 
 ## Voice buttons: when nothing is pressed
 
@@ -40,7 +58,7 @@ A button may open a gate, so a guess is worse than asking again.
 
 ## Limits
 
-- **No new conversations by voice**, only replies to what arrives.
+- **No messages to people who have not written yet**: see [Write first](#write-first).
 - **Alerts reach the car as messages**, because Android Auto shows no other notifications.
 - **Quiet notifications stay on the phone**, and so do calls, progress bars and whatever is hidden
   on the lock screen.
@@ -58,7 +76,8 @@ The app follows the system language: English, Italian, Spanish, French, German, 
 Ukrainian, Turkish, Arabic (right-to-left) and Simplified Chinese. On Android 13 and newer you can
 also pick it in the system settings.
 
-First time, **while parked**, tap **Send a test message** and check that it shows in the car.
+First time, **while parked**, tap **Send a test message** and check that it shows in the car. If it is only in
+the car's notification list, turn on pop-ups (banners) for the app's messages in the phone settings.
 
 ## Build
 

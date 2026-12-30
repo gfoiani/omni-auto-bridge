@@ -15,7 +15,7 @@
     <string name="state_unverified">请自行检查</string>
     <string name="state_confirmed">已由你确认</string>
     <string name="check_notifications">显示通知</string>
-    <string name="check_notifications_detail">向车辆发送消息所必需。提醒还必须有声音。</string>
+    <string name="check_notifications_detail">向汽车发送消息需要此权限。提醒还必须开启声音和弹窗（横幅）。</string>
     <string name="check_notifications_action">允许通知</string>
     <string name="check_listener">读取通知</string>
     <string name="check_listener_detail">在打开的列表中启用 Omni Auto Bridge。这也让你能从车上控制音频。</string>
@@ -71,6 +71,13 @@
     <string name="already_in_car">该应用的消息已能显示在 Android Auto 中：在此开启可能会重复显示。</string>
     <string name="media_nothing">请在手机上开始播放音频：控件会显示在这里。</string>
     <string name="media_no_access">请在手机上打开 Omni Auto Bridge，并允许它读取通知。</string>
+    <string name="write_folder">写消息</string>
+    <string name="audio_folder">音频</string>
+    <string name="write_to">发给 %1$s 的消息</string>
+    <string name="write_prompt">请回复此消息，说出你想对 %1$s 说的话。</string>
+    <string name="write_open">打开通知“发给 %1$s 的消息”并语音回复。</string>
+    <string name="write_empty">还没有聊天。给你发消息的人会显示在这里。</string>
+    <string name="write_gone">此聊天现在不可用。对方给你发消息后会重新出现。</string>
     <plurals name="summary_missing">
         <item quantity="other">还有 %d 项权限待授予</item>
     </plurals>
