@@ -33,6 +33,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 /** Replies and messages must not be lost silently, whatever happens to the process. */
@@ -282,7 +284,7 @@ public class ReliabilityTest {
     }
 
     @After
-    public void tearDown() {
+    public void tearDown() throws Exception {
         stopListener();
     }
 
@@ -297,15 +299,18 @@ public class ReliabilityTest {
         return controller.get();
     }
 
-    private void stopListener() {
+    private void stopListener() throws InterruptedException {
         if (controller != null) {
+            ExecutorService worker = controller.get().worker;
             controller.destroy();
             controller = null;
+            // A dead process does nothing more. Here its thread would live on and post again.
+            assertTrue("worker stopped", worker.awaitTermination(5, TimeUnit.SECONDS));
         }
     }
 
     /** Static state and the service are lost; what is on screen is not. */
-    private void restartProcess() {
+    private void restartProcess() throws InterruptedException {
         stopListener();
         BridgeStore.clear();
         Prefs.setMirrorsActive(app, false);
