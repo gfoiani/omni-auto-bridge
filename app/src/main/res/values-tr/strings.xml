@@ -23,8 +23,8 @@
     <string name="check_aa_listener">Android Auto: bildirimleri oku</string>
     <string name="check_aa_listener_detail">Açılan listede Android Auto’yu aç.</string>
     <string name="check_battery">Arka planda çalış</string>
-    <string name="check_battery_detail">Telefonun kapatmaması için Omni Auto Bridge’i «optimize edilmedi» olarak ayarla.</string>
-    <string name="check_battery_action">Pil ayarlarını aç</string>
+    <string name="check_battery_detail">Sürüş sırasında telefonun kapatmaması için Omni Auto Bridge’in sürekli çalışmasına izin ver.</string>
+    <string name="check_battery_action">İzin ver</string>
     <string name="check_unknown_sources">Android Auto: bilinmeyen kaynaklar</string>
     <string name="check_unknown_sources_detail">Uygulama bu ayarı okuyamaz. Android Auto’da Sürüm’e birçok kez dokun, sonra ⋮ &gt; Geliştirici ayarları &gt; Bilinmeyen kaynaklar.</string>
     <string name="check_unknown_sources_action">Android Auto’yu aç</string>

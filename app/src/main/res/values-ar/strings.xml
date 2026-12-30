@@ -23,8 +23,8 @@
     <string name="check_aa_listener">Android Auto: قراءة الإشعارات</string>
     <string name="check_aa_listener_detail">فعِّل Android Auto في القائمة التي تفتح.</string>
     <string name="check_battery">العمل في الخلفية</string>
-    <string name="check_battery_detail">اضبط Omni Auto Bridge على «غير مُحسَّن» كي لا يغلقه الهاتف.</string>
-    <string name="check_battery_action">فتح إعدادات البطارية</string>
+    <string name="check_battery_detail">اسمح لـ Omni Auto Bridge بالعمل دائمًا كي لا يغلقه الهاتف أثناء القيادة.</string>
+    <string name="check_battery_action">السماح</string>
     <string name="check_unknown_sources">Android Auto: مصادر غير معروفة</string>
     <string name="check_unknown_sources_detail">لا يستطيع التطبيق قراءة هذا الإعداد. في Android Auto انقر على «الإصدار» عدة مرات، ثم ⋮ &gt; إعدادات المطوّر &gt; مصادر غير معروفة.</string>
     <string name="check_unknown_sources_action">فتح Android Auto</string>

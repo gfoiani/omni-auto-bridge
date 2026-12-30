@@ -138,8 +138,7 @@ public class MainActivity extends Activity {
                 title.setText(R.string.check_battery);
                 detail.setText(R.string.check_battery_detail);
                 action.setText(R.string.check_battery_action);
-                action.setOnClickListener(v -> open(
-                        new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)));
+                action.setOnClickListener(v -> askToKeepRunning());
             }
             case UNKNOWN_SOURCES -> {
                 title.setText(R.string.check_unknown_sources);
@@ -218,6 +217,16 @@ public class MainActivity extends Activity {
         open(new Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
                 .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())
                 .putExtra(Settings.EXTRA_CHANNEL_ID, BridgeNotifier.CHANNEL_MESSAGES));
+    }
+
+    private void askToKeepRunning() {
+        Intent request = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                Uri.fromParts("package", getPackageName(), null));
+        try {
+            startActivity(request);
+        } catch (ActivityNotFoundException | SecurityException e) {
+            open(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
+        }
     }
 
     private void openAndroidAuto() {

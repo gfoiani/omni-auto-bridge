@@ -23,8 +23,8 @@
     <string name="check_aa_listener">Android Auto: ler notificações</string>
     <string name="check_aa_listener_detail">Ativa o Android Auto na lista que abre.</string>
     <string name="check_battery">Funcionar em segundo plano</string>
-    <string name="check_battery_detail">Define o Omni Auto Bridge como «não otimizado», para o telefone não o fechar.</string>
-    <string name="check_battery_action">Abrir definições de bateria</string>
+    <string name="check_battery_detail">Permite que o Omni Auto Bridge esteja sempre ativo, para o telefone não o fechar enquanto conduzes.</string>
+    <string name="check_battery_action">Permitir</string>
     <string name="check_unknown_sources">Android Auto: origens desconhecidas</string>
     <string name="check_unknown_sources_detail">A app não consegue ler esta definição. No Android Auto toca em Versão várias vezes, depois ⋮ &gt; Definições de programador &gt; Origens desconhecidas.</string>
     <string name="check_unknown_sources_action">Abrir Android Auto</string>

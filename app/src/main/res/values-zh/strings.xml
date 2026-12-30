@@ -23,8 +23,8 @@
     <string name="check_aa_listener">Android Auto：读取通知</string>
     <string name="check_aa_listener_detail">在打开的列表中启用 Android Auto。</string>
     <string name="check_battery">在后台运行</string>
-    <string name="check_battery_detail">将 Omni Auto Bridge 设为“不优化”，以免手机将其关闭。</string>
-    <string name="check_battery_action">打开电池设置</string>
+    <string name="check_battery_detail">允许 Omni Auto Bridge 始终运行，以免手机在你开车时将其关闭。</string>
+    <string name="check_battery_action">允许</string>
     <string name="check_unknown_sources">Android Auto：未知来源</string>
     <string name="check_unknown_sources_detail">应用无法读取此设置。在 Android Auto 中多次点按“版本”，然后 ⋮ &gt; 开发者设置 &gt; 未知来源。</string>
     <string name="check_unknown_sources_action">打开 Android Auto</string>

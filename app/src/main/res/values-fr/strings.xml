@@ -23,8 +23,8 @@
     <string name="check_aa_listener">Android Auto : lire les notifications</string>
     <string name="check_aa_listener_detail">Activez Android Auto dans la liste qui s’ouvre.</string>
     <string name="check_battery">Fonctionner en arrière-plan</string>
-    <string name="check_battery_detail">Réglez Omni Auto Bridge sur « non optimisé », pour que le téléphone ne le ferme pas.</string>
-    <string name="check_battery_action">Ouvrir les réglages de batterie</string>
+    <string name="check_battery_detail">Autorisez Omni Auto Bridge à rester toujours active, pour que le téléphone ne la ferme pas pendant que vous conduisez.</string>
+    <string name="check_battery_action">Autoriser</string>
     <string name="check_unknown_sources">Android Auto : sources inconnues</string>
     <string name="check_unknown_sources_detail">L’app ne peut pas lire ce réglage. Dans Android Auto, touchez Version plusieurs fois, puis ⋮ &gt; Paramètres développeur &gt; Sources inconnues.</string>
     <string name="check_unknown_sources_action">Ouvrir Android Auto</string>

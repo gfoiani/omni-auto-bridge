@@ -23,8 +23,8 @@
     <string name="check_aa_listener">Android Auto: leggere le notifiche</string>
     <string name="check_aa_listener_detail">Attiva Android Auto nell\'elenco che si apre.</string>
     <string name="check_battery">Restare attiva in background</string>
-    <string name="check_battery_detail">Imposta Omni Auto Bridge su \"Non ottimizzare\", così il telefono non la chiude.</string>
-    <string name="check_battery_action">Apri impostazioni batteria</string>
+    <string name="check_battery_detail">Consenti a Omni Auto Bridge di restare sempre attiva, così il telefono non la chiude mentre guidi.</string>
+    <string name="check_battery_action">Consenti</string>
     <string name="check_unknown_sources">Android Auto: origini sconosciute</string>
     <string name="check_unknown_sources_detail">L\'app non può leggere questa impostazione. In Android Auto tocca più volte Versione, poi ⋮ &gt; Impostazioni sviluppatore &gt; Origini sconosciute.</string>
     <string name="check_unknown_sources_action">Apri Android Auto</string>

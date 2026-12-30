@@ -69,6 +69,8 @@ android {
         abortOnError true
         // Declaring it would open this app for every "play…" request made on the phone.
         disable 'MissingIntentFilterForMediaSearch'
+        // A Google Play rule. This app is installed by hand and must survive long drives.
+        disable 'BatteryLife'
     }
 }
 

@@ -24,8 +24,8 @@
     <string name="check_aa_listener">Android Auto: read notifications</string>
     <string name="check_aa_listener_detail">Turn on Android Auto in the list that opens.</string>
     <string name="check_battery">Run in the background</string>
-    <string name="check_battery_detail">Set Omni Auto Bridge to not optimized, so the phone does not close it.</string>
-    <string name="check_battery_action">Open battery settings</string>
+    <string name="check_battery_detail">Let Omni Auto Bridge always run, so the phone does not close it while you drive.</string>
+    <string name="check_battery_action">Allow</string>
     <string name="check_unknown_sources">Android Auto: unknown sources</string>
     <string name="check_unknown_sources_detail">This app cannot read this setting. In Android Auto tap Version repeatedly, then ⋮ &gt; Developer settings &gt; Unknown sources.</string>
     <string name="check_unknown_sources_action">Open Android Auto</string>

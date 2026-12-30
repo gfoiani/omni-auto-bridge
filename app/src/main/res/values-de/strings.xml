@@ -23,8 +23,8 @@
     <string name="check_aa_listener">Android Auto: Benachrichtigungen lesen</string>
     <string name="check_aa_listener_detail">Aktiviere Android Auto in der sich öffnenden Liste.</string>
     <string name="check_battery">Im Hintergrund laufen</string>
-    <string name="check_battery_detail">Stelle Omni Auto Bridge auf „nicht optimiert“, damit das Telefon es nicht schließt.</string>
-    <string name="check_battery_action">Akku-Einstellungen öffnen</string>
+    <string name="check_battery_detail">Erlaube Omni Auto Bridge, immer aktiv zu bleiben, damit das Telefon es während der Fahrt nicht schließt.</string>
+    <string name="check_battery_action">Erlauben</string>
     <string name="check_unknown_sources">Android Auto: unbekannte Quellen</string>
     <string name="check_unknown_sources_detail">Diese App kann diese Einstellung nicht lesen. Tippe in Android Auto mehrmals auf Version, dann ⋮ &gt; Entwicklereinstellungen &gt; Unbekannte Quellen.</string>
     <string name="check_unknown_sources_action">Android Auto öffnen</string>

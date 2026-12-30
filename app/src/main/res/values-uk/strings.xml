@@ -23,8 +23,8 @@
     <string name="check_aa_listener">Android Auto: читати сповіщення</string>
     <string name="check_aa_listener_detail">Увімкніть Android Auto у списку, що відкриється.</string>
     <string name="check_battery">Працювати у фоні</string>
-    <string name="check_battery_detail">Задайте Omni Auto Bridge «без обмежень», щоб телефон його не закривав.</string>
-    <string name="check_battery_action">Відкрити налаштування батареї</string>
+    <string name="check_battery_detail">Дозвольте Omni Auto Bridge завжди працювати, щоб телефон не закривав його під час поїздки.</string>
+    <string name="check_battery_action">Дозволити</string>
     <string name="check_unknown_sources">Android Auto: невідомі джерела</string>
     <string name="check_unknown_sources_detail">Застосунок не може прочитати це налаштування. В Android Auto кілька разів торкніться «Версія», потім ⋮ &gt; Налаштування розробника &gt; Невідомі джерела.</string>
     <string name="check_unknown_sources_action">Відкрити Android Auto</string>
