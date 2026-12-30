@@ -75,7 +75,7 @@
     <string name="audio_folder">Áudio</string>
     <string name="write_to">Mensagem para %1$s</string>
     <string name="write_prompt">Responda a esta mensagem com o que quer dizer a %1$s.</string>
-    <string name="write_open">Abra a notificação \"Mensagem para %1$s\" e responda por voz.</string>
+    <string name="write_open">Abra a nova notificação e responda por voz.</string>
     <string name="write_empty">Ainda não há conversas. Quem lhe escreve aparece aqui.</string>
     <string name="write_gone">Esta conversa não está disponível agora. Volta quando lhe escreverem.</string>
     <plurals name="summary_missing">

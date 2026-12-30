@@ -75,7 +75,7 @@
     <string name="audio_folder">الصوت</string>
     <string name="write_to">رسالة إلى %1$s</string>
     <string name="write_prompt">رُدّ على هذه الرسالة بما تريد قوله إلى %1$s.</string>
-    <string name="write_open">افتح الإشعار \"رسالة إلى %1$s\" ورُدّ بصوتك.</string>
+    <string name="write_open">افتح الإشعار الجديد ورُدّ بصوتك.</string>
     <string name="write_empty">لا توجد محادثات بعد. سيظهر هنا من يراسلك.</string>
     <string name="write_gone">هذه المحادثة غير متاحة الآن. ستعود عندما تصلك رسالة منها.</string>
     <plurals name="summary_missing">

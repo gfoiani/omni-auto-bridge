@@ -111,9 +111,9 @@ public class MediaBridgeService extends MediaBrowserService implements MediaMirr
         if (NOTHING.equals(mediaId)) {
             mirror.explain(getString(R.string.write_empty));
         } else if (WriteTo.isPrompt(mediaId)) {
-            String name = WriteTo.ask(this, mediaId);
-            mirror.explain(name == null ? getString(R.string.write_gone)
-                    : getString(R.string.write_open, name));
+            // Every connected app reads this text, the assistant included: no names here.
+            mirror.explain(getString(WriteTo.ask(this, mediaId)
+                    ? R.string.write_open : R.string.write_gone));
         } else {
             mirror.play(mediaId);
         }

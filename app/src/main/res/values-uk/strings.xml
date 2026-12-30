@@ -75,7 +75,7 @@
     <string name="audio_folder">Аудіо</string>
     <string name="write_to">Повідомлення для %1$s</string>
     <string name="write_prompt">Дайте відповідь на це повідомлення тим, що хочете сказати. Одержувач: %1$s.</string>
-    <string name="write_open">Відкрийте сповіщення \"Повідомлення для %1$s\" і дайте відповідь голосом.</string>
+    <string name="write_open">Відкрийте нове сповіщення і дайте відповідь голосом.</string>
     <string name="write_empty">Чатів ще немає. Тут з\'являться ті, хто вам напише.</string>
     <string name="write_gone">Цей чат зараз недоступний. Він повернеться, коли вам напишуть.</string>
     <plurals name="summary_missing">

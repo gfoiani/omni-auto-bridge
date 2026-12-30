@@ -75,7 +75,7 @@
     <string name="audio_folder">音频</string>
     <string name="write_to">发给 %1$s 的消息</string>
     <string name="write_prompt">请回复此消息，说出你想对 %1$s 说的话。</string>
-    <string name="write_open">打开通知“发给 %1$s 的消息”并语音回复。</string>
+    <string name="write_open">打开新通知并语音回复。</string>
     <string name="write_empty">还没有聊天。给你发消息的人会显示在这里。</string>
     <string name="write_gone">此聊天现在不可用。对方给你发消息后会重新出现。</string>
     <plurals name="summary_missing">

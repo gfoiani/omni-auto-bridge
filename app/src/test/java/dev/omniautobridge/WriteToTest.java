@@ -14,6 +14,7 @@ import android.app.PendingIntent;
 import android.app.RemoteInput;
 import android.content.Intent;
 import android.media.browse.MediaBrowser;
+import android.media.session.PlaybackState;
 import android.os.Bundle;
 import android.service.notification.StatusBarNotification;
 
@@ -41,10 +42,21 @@ public class WriteToTest {
     private static final String WRITE = "write";
     private static final String SLACK = "com.Slack";
 
+    /** Keeps what the screen tells every connected app. */
+    public static class ObservedScreen extends MediaBridgeService {
+        PlaybackState published;
+
+        @Override
+        public void stateChanged(PlaybackState state) {
+            published = state;
+            super.stateChanged(state);
+        }
+    }
+
     private Application app;
     private ServiceController<BridgeListener> controller;
-    private ServiceController<MediaBridgeService> screenController;
-    private MediaBridgeService screen;
+    private ServiceController<ObservedScreen> screenController;
+    private ObservedScreen screen;
 
     @Before
     public void setUp() {
@@ -55,7 +67,7 @@ public class WriteToTest {
         TestSupport.install(app, TestSupport.TELEGRAM, "Telegram");
         AppRules.set(app, TestSupport.TELEGRAM, AppMode.MESSAGES);
         controller = Robolectric.buildService(BridgeListener.class).create();
-        screenController = Robolectric.buildService(MediaBridgeService.class).create();
+        screenController = Robolectric.buildService(ObservedScreen.class).create();
         screen = screenController.get();
     }
 
@@ -216,6 +228,18 @@ public class WriteToTest {
         receive(TestSupport.posted(builder("Anna", null, "to.anna").build(), 1));
 
         assertEquals(List.of(app.getString(R.string.write_empty)), listed());
+    }
+
+    /** The playback state is shared with whoever is connected, not only with the car. */
+    @Test
+    public void theSharedStateNeverNamesTheChat() throws Exception {
+        receive(chat("Anna", "a", 1, "to.anna"));
+
+        screen.choose(idOf("Anna (Telegram)"));
+
+        String shown = screen.published.getErrorMessage().toString();
+        assertEquals(app.getString(R.string.write_open), shown);
+        assertFalse(shown, shown.contains("Anna"));
     }
 
     @Test

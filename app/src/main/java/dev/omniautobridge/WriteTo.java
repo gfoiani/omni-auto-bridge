@@ -22,17 +22,17 @@ final class WriteTo {
         return KEY_PREFIX + chat.id();
     }
 
-    /** Asks what to write. Returns the chat's name, or null when it cannot be written to. */
-    static String ask(Context context, String key) {
+    /** Asks what to write. Returns whether the car shows the question. */
+    static boolean ask(Context context, String key) {
         ChatBook.Chat chat = chat(context, key);
         if (chat == null) {
-            return null;
+            return false;
         }
         Mirror.Message question = new Mirror.Message(
                 context.getString(R.string.write_prompt, chat.name()), System.currentTimeMillis(),
                 context.getString(R.string.write_to, chat.name()));
         Mirror prompt = new Mirror(chat.name(), false, List.of(question), null, chat.id());
-        return BridgeNotifier.postMirror(context, key, prompt, null) ? chat.name() : null;
+        return BridgeNotifier.postMirror(context, key, prompt, null);
     }
 
     /** Read when the answer arrives: the chat may have become unavailable in the meantime. */

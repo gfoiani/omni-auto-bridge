@@ -75,7 +75,7 @@
     <string name="audio_folder">Ses</string>
     <string name="write_to">Alıcı: %1$s</string>
     <string name="write_prompt">Söylemek istediklerinle bu mesajı yanıtla. Alıcı: %1$s.</string>
-    <string name="write_open">\"Alıcı: %1$s\" bildirimini aç ve sesle yanıtla.</string>
+    <string name="write_open">Yeni bildirimi aç ve sesle yanıtla.</string>
     <string name="write_empty">Henüz sohbet yok. Sana yazanlar burada görünür.</string>
     <string name="write_gone">Bu sohbet şu anda kullanılamıyor. Sana yazdıklarında geri gelir.</string>
     <plurals name="summary_missing">
