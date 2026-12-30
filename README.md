@@ -6,6 +6,10 @@ buttons you press by voice, and the controls of audio apps that never made it to
 > **Unofficial.** Not affiliated with, endorsed by, or sponsored by Google or by the makers of the
 > apps it works with. See [DISCLAIMER.md](DISCLAIMER.md).
 
+> **Early version.** Tested automatically and on an emulator, not yet in a real car. There is no
+> signed release: build it from source. Translations other than Italian and English have not been
+> reviewed by native speakers.
+
 ## What it does
 
 | | In the car |
@@ -46,15 +50,13 @@ A button may open a gate, so a guess is worse than asking again.
 
 ## Set up
 
-Needs Android 9 or newer. Install the APK, open the app and follow the rows on the main screen:
+Needs Android 9 or newer. [Build the APK](#build), install it, open the app and follow the rows on the main screen:
 notifications, notification access, Android Auto's own notification access, battery, and *Unknown
 sources* in Android Auto's developer settings. Then tap **Choose apps**.
 
 The app follows the system language: English, Italian, Spanish, French, German, Portuguese, Russian,
 Ukrainian, Turkish, Arabic (right-to-left) and Simplified Chinese. On Android 13 and newer you can
 also pick it in the system settings.
-
-If you also use Telegram Auto Bridge, turn Telegram on in only one of the two.
 
 First time, **while parked**, tap **Send a test message** and check that it shows in the car.
 
@@ -65,6 +67,7 @@ Needs JDK 17+ and the Android SDK (platform 36).
 ```bash
 echo "sdk.dir=$HOME/Library/Android/sdk" > local.properties
 ./gradlew testDebugUnitTest lintDebug assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
 ## Credits and license
