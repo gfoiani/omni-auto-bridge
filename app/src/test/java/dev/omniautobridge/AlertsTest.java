@@ -376,11 +376,51 @@ public class AlertsTest {
         AppRules.set(app, DOOR, AppMode.MESSAGES);
         post(answerable("Anna", "Famiglia", 1));
         Notification copy = copyWith("Ciao");
-        post(answerable("Marco", "Famiglia (2 messaggi)", 1));
+        post(answerable("Marco", "Famiglia", 1));
 
         answer(copy, "Arrivo");
 
         assertEquals(1, timesPressed("chat.REPLY"));
+    }
+
+    @Test
+    public void aChatWithAShortcutIsRecognizedEvenIfItsTitleChanges() throws Exception {
+        AppRules.set(app, DOOR, AppMode.MESSAGES);
+        post(withShortcut(answerable("Anna", "Famiglia", 1), "family"));
+        Notification copy = copyWith("Ciao");
+        post(withShortcut(answerable("Marco", "Famiglia (2 messaggi)", 1), "family"));
+
+        answer(copy, "Arrivo");
+
+        assertEquals(1, timesPressed("chat.REPLY"));
+    }
+
+    @Test
+    public void withoutAShortcutAChangedTitleMayBeAnotherChat() throws Exception {
+        AppRules.set(app, DOOR, AppMode.MESSAGES);
+        post(answerable("Anna", "Classe (2 A)", 1));
+        Notification copy = copyWith("Ciao");
+        post(answerable("Anna", "Classe (3 A)", 1));
+
+        answer(copy, "Arrivo");
+
+        assertEquals(0, timesPressed("chat.REPLY"));
+    }
+
+    @Test
+    public void aPrivateReplyDoesNotReachAnUntitledGroupWithTheSamePerson() throws Exception {
+        AppRules.set(app, DOOR, AppMode.MESSAGES);
+        Person anna = new Person.Builder().setName("Anna").setKey("a").build();
+        post(answerable(anna, null, 1));
+        Notification direct = copyWith("Ciao");
+        post(untitledGroup(anna, "Ciao a tutti"));
+        Notification firstGroup = copyWith("Ciao a tutti");
+
+        answer(direct, "Ti amo");
+        post(untitledGroup(anna, "Altro gruppo"));
+        answer(firstGroup, "Arrivo");
+
+        assertEquals(0, timesPressed("chat.REPLY"));
     }
 
     private void post(StatusBarNotification sbn) throws Exception {
@@ -410,6 +450,24 @@ public class AlertsTest {
                 .setSmallIcon(R.drawable.ic_stat_message).setWhen(6L).setOnlyAlertOnce(true)
                 .setContentTitle("Cancello sul retro").setContentText("Qualcuno al cancello")
                 .addAction(0, "Apri", TestSupport.broadcast(app, "gate.OPEN")).build(), id);
+    }
+
+    private StatusBarNotification withShortcut(StatusBarNotification sbn, String shortcut) {
+        return TestSupport.postedBy(DOOR, Notification.Builder
+                .recoverBuilder(app, sbn.getNotification()).setShortcutId(shortcut).build(),
+                sbn.getId());
+    }
+
+    private StatusBarNotification untitledGroup(Person sender, String text) {
+        return TestSupport.postedBy(DOOR, new NotificationCompat.Builder(app, "c")
+                .setSmallIcon(R.drawable.ic_stat_message)
+                .setStyle(new NotificationCompat.MessagingStyle(
+                        new Person.Builder().setName("Io").build())
+                        .setGroupConversation(true).addMessage(text, 1L, sender))
+                .addAction(new NotificationCompat.Action.Builder(0, "Rispondi",
+                        TestSupport.broadcast(app, "chat.REPLY")).addRemoteInput(
+                        new androidx.core.app.RemoteInput.Builder("t").build()).build())
+                .build(), 1);
     }
 
     private StatusBarNotification answerable(String sender, String group, int id) {

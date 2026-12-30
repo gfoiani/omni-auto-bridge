@@ -40,7 +40,7 @@ final class MirrorReader {
             title = lastIncomingSender(messages, appName);
         }
         return new Mirror(title, style != null && style.isGroupConversation(), messages, source,
-                chatIdentity(notification, style, title));
+                chatIdentity(notification, style, title, messages));
     }
 
     /** An alert becomes one message from its app, followed by the buttons that can be spoken. */
@@ -63,18 +63,24 @@ final class MirrorReader {
      * refusing a reply is better than sending it to someone else.
      */
     private static String chatIdentity(Notification notification,
-                                       NotificationCompat.MessagingStyle style, String title) {
+                                       NotificationCompat.MessagingStyle style, String title,
+                                       List<Mirror.Message> messages) {
         if (notification.getShortcutId() != null) {
             return "shortcut:" + notification.getShortcutId();
         }
-        if (style != null && style.getConversationTitle() == null) {
+        if (style != null && TextUtils.isEmpty(style.getConversationTitle())) {
+            if (style.isGroupConversation()) {
+                // Nothing says which group this is: an answer is good only for these messages.
+                return "untitled:" + messages;
+            }
             String person = lastIncomingPerson(style);
             if (person != null) {
                 return "person:" + person;
             }
         }
-        // A count such as "Family (2 messages)" changes within a chat; "Alex (2)" is a name.
-        return "title:" + title.replaceFirst("\\s*\\(\\d+\\s?\\p{L}[^()]*\\)$", "");
+        // Titles are compared whole. If an app adds a message count, an answer given while a new
+        // message arrives is refused and the driver is told.
+        return (style != null && style.isGroupConversation() ? "group:" : "title:") + title;
     }
 
     /** What identifies the sender beyond the name, or null when the app does not say. */
